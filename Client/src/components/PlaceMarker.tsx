@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import { Marker, Popup } from 'react-leaflet';
 import type { Place } from '../../types';
@@ -22,24 +21,10 @@ type PlaceMarkerProps = {
 };
 
 export function PlaceMarker({ place, isSelected, onSelect }: PlaceMarkerProps) {
-    const markerRef = useRef<L.Marker | null>(null);
-
-    useEffect(() => {
-        const marker = markerRef.current;
-        if (!marker) return;
-
-        if (isSelected) {
-            marker.openPopup();
-        } else {
-            marker.closePopup();
-        }
-    }, [isSelected]);
-
     return (
         <Marker
             position={[place.Latitude, place.Longitude]}
             icon={isSelected ? selectedIcon : normalIcon}
-            ref={markerRef}
             zIndexOffset={isSelected ? 1000 : 0}
             eventHandlers={{ click: () => onSelect(place.ID) }}
         >
