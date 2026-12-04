@@ -3,6 +3,7 @@ import { MapContainer, TileLayer } from 'react-leaflet';
 import type { Place } from '../../types';
 import { PlaceMarker } from './PlaceMarker';
 import { MapFocus } from './MapFocus';
+import { PlacesList } from './PlacesList';
 
 type PlacesViewProps = {
     places: Place[];
@@ -14,18 +15,11 @@ export function PlacesView({ places }: PlacesViewProps) {
 
     return (
         <div className="layout">
-            <ul className="place-list">
-                {places.map((p) => (
-                    <li
-                        key={p.ID}
-                        onClick={() => setSelectedId(p.ID)}
-                        className={p.ID === selectedId ? 'selected' : ''}
-                    >
-                        {p.Name} ({p.Latitude.toFixed(4)},{' '}
-                        {p.Longitude.toFixed(4)})
-                    </li>
-                ))}
-            </ul>
+            <PlacesList
+                places={places}
+                selectedId={selectedId}
+                setSelectedId={setSelectedId}
+            />
             <MapContainer className="map" center={[62.59, 29.77]} zoom={13}>
                 <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
