@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
-import { Marker, Popup } from 'react-leaflet';
+import { Marker } from 'react-leaflet';
 import type { Place } from '../../types';
+import { PlacePopup } from './PlacePopup';
 
 const normalIcon = L.divIcon({
     className: 'place-marker',
@@ -43,7 +44,7 @@ export function PlaceMarker({ place, isSelected, onSelect }: PlaceMarkerProps) {
             ref={markerRef}
             eventHandlers={{ click: () => onSelect(place.ID) }}
         >
-            <Popup>{place.Name}</Popup>
+            <PlacePopup place={place} onClose={() => {}} />
         </Marker>
     );
 }
