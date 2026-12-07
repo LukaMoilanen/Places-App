@@ -7,9 +7,10 @@ import { PlacesList } from './PlacesList';
 
 type PlacesViewProps = {
     places: Place[];
+    onSave: (place: Place) => Promise<void>;
 };
 
-export function PlacesView({ places }: PlacesViewProps) {
+export function PlacesView({ places, onSave }: PlacesViewProps) {
     const [selectedId, setSelectedId] = useState<number | null>(null);
     const selectedPlace = places.find((p) => p.ID === selectedId) ?? null;
 
@@ -31,6 +32,7 @@ export function PlacesView({ places }: PlacesViewProps) {
                         place={p}
                         isSelected={p.ID === selectedId}
                         onSelect={setSelectedId}
+                        onSave={onSave}
                     />
                 ))}
                 <MapFocus selectedPlace={selectedPlace} />

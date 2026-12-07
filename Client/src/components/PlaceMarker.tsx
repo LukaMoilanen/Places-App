@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
-import { Marker, Popup } from 'react-leaflet';
+import { Marker } from 'react-leaflet';
 import type { Place } from '../../types';
+import { PlacePopup } from './PlacePopup';
 
 const normalIcon = L.divIcon({
     className: 'place-marker',
@@ -19,9 +20,10 @@ type PlaceMarkerProps = {
     place: Place;
     isSelected: boolean;
     onSelect: (id: number) => void;
+    onSave: (place: Place) => Promise<void>;
 };
 
-export function PlaceMarker({ place, isSelected, onSelect }: PlaceMarkerProps) {
+export function PlaceMarker({ place, isSelected, onSelect, onSave }: PlaceMarkerProps) {
     const markerRef = useRef<L.Marker | null>(null);
 
     useEffect(() => {
@@ -43,12 +45,7 @@ export function PlaceMarker({ place, isSelected, onSelect }: PlaceMarkerProps) {
             ref={markerRef}
             eventHandlers={{ click: () => onSelect(place.ID) }}
         >
-            <Popup>
-                <div className="popup-name">{place.Name}</div>
-                <div className="popup-coords">
-                    {place.Latitude.toFixed(4)}, {place.Longitude.toFixed(4)}
-                </div>
-            </Popup>
+            <PlacePopup place={place} onSave={onSave} />
         </Marker>
     );
 }
