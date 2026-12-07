@@ -49,8 +49,7 @@ export function PlacesList({ places, selectedId, setSelectedId }: PlacesListProp
                         else itemRefs.current.delete(p.ID);
                     }}
                 >
-                    {p.Name} ({p.Latitude.toFixed(4)},{' '}
-                    {p.Longitude.toFixed(4)})
+                    {p.Name}
                 </li>
             ))}
         </ul>
