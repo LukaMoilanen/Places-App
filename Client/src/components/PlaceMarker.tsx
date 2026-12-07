@@ -43,7 +43,12 @@ export function PlaceMarker({ place, isSelected, onSelect }: PlaceMarkerProps) {
             ref={markerRef}
             eventHandlers={{ click: () => onSelect(place.ID) }}
         >
-            <Popup>{place.Name}</Popup>
+            <Popup>
+                <div className="popup-name">{place.Name}</div>
+                <div className="popup-coords">
+                    {place.Latitude.toFixed(4)}, {place.Longitude.toFixed(4)}
+                </div>
+            </Popup>
         </Marker>
     );
 }
