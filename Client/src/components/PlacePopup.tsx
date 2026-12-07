@@ -1,53 +1,78 @@
-import { useEffect, useState, useRef, type FormEvent } from 'react';
+import { useState, type SubmitEvent, type MouseEvent } from 'react';
 import { Popup } from 'react-leaflet';
 import type { Place } from '../../types';
-import type { Popup as LeafletPopup } from 'leaflet';
 
 type PlacePopupProps = {
     place: Place;
-    onSave: (place: Place) => void;
+    onSave: (place: Place) => Promise<void>;
 };
 
 export function PlacePopup({ place, onSave }: PlacePopupProps) {
-    const popupRef = useRef<LeafletPopup | null>(null);
-    const [draftPlace, setDraftPlace] = useState<Place>(place);
+    const [draftName, setDraftName] = useState(place.Name);
     const [isEditing, setIsEditing] = useState(false);
+    const [isSaving, setIsSaving] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
-    useEffect(() => {
-        popupRef.current?.update();
-    }, [isEditing]);
-
-    const handleEditClick = () => {
-        setDraftPlace(place);
+    const handleEditClick = (e: MouseEvent) => {
+        e.stopPropagation();
+        setDraftName(place.Name);
         setIsEditing(true);
     };
 
-    const handleSubmit = async (e: FormEvent) => {
+    const stopEditing = () => {
+        setError(null);
+        setIsEditing(false);
+    };
+
+    const handleCancel = (e: MouseEvent) => {
+        e.stopPropagation();
+        stopEditing();
+    };
+
+    const handleSubmit = async (e: SubmitEvent) => {
         e.preventDefault();
+        const name = draftName.trim();
+        if (!name) {
+            setError('Name cannot be empty');
+            return;
+        }
+        setIsSaving(true);
+        setError(null);
         try {
-            await onSave(draftPlace);
+            await onSave({ ...place, Name: name });
             setIsEditing(false);
-        } catch {}
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Saving failed');
+        } finally {
+            setIsSaving(false);
+        }
     };
 
     return (
-        <Popup ref={popupRef}>
+        <Popup eventHandlers={{ remove: stopEditing }}>
             {isEditing ? (
                 <form onSubmit={handleSubmit}>
                     <input
-                        value={draftPlace.Name}
-                        onChange={(e) =>
-                            setDraftPlace({
-                                ...draftPlace,
-                                Name: e.target.value,
-                            })
-                        }
+                        value={draftName}
+                        disabled={isSaving}
+                        onChange={(e) => setDraftName(e.target.value)}
                     />
-                    <button type="submit">Save</button>
+                    {error && <p role="alert">{error}</p>}
+                    <button type="submit" disabled={isSaving}>
+                        {isSaving ? 'Saving...' : 'Save'}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={handleCancel}
+                        disabled={isSaving}
+                    >
+                        Cancel
+                    </button>
                 </form>
             ) : (
                 <div>
                     <p>{place.Name}</p>
+                    <p>{place.Latitude}, {place.Longitude}</p>
                     <button onClick={handleEditClick}>Edit</button>
                 </div>
             )}

@@ -20,9 +20,10 @@ type PlaceMarkerProps = {
     place: Place;
     isSelected: boolean;
     onSelect: (id: number) => void;
+    onSave: (place: Place) => Promise<void>;
 };
 
-export function PlaceMarker({ place, isSelected, onSelect }: PlaceMarkerProps) {
+export function PlaceMarker({ place, isSelected, onSelect, onSave }: PlaceMarkerProps) {
     const markerRef = useRef<L.Marker | null>(null);
 
     useEffect(() => {
@@ -44,7 +45,7 @@ export function PlaceMarker({ place, isSelected, onSelect }: PlaceMarkerProps) {
             ref={markerRef}
             eventHandlers={{ click: () => onSelect(place.ID) }}
         >
-            <PlacePopup place={place} onClose={() => {}} />
+            <PlacePopup place={place} onSave={onSave} />
         </Marker>
     );
 }
