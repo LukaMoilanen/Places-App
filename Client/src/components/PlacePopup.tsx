@@ -4,24 +4,37 @@ import type { Place } from '../../types';
 
 type PlacePopupProps = {
     place: Place;
+    isEditing: boolean;
+    draftPosition: { lat: number; lng: number } | null;
+    onStartEdit: () => void;
+    onStopEdit: () => void;
     onSave: (place: Place) => Promise<void>;
 };
 
-export function PlacePopup({ place, onSave }: PlacePopupProps) {
+export function PlacePopup({
+    place,
+    isEditing,
+    draftPosition,
+    onStartEdit,
+    onStopEdit,
+    onSave,
+}: PlacePopupProps) {
     const [draftName, setDraftName] = useState(place.Name);
-    const [isEditing, setIsEditing] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    const latitude = draftPosition?.lat ?? place.Latitude;
+    const longitude = draftPosition?.lng ?? place.Longitude;
 
     const handleEditClick = (e: MouseEvent) => {
         e.stopPropagation();
         setDraftName(place.Name);
-        setIsEditing(true);
+        onStartEdit();
     };
 
     const stopEditing = () => {
         setError(null);
-        setIsEditing(false);
+        onStopEdit();
     };
 
     const handleCancel = (e: MouseEvent) => {
@@ -39,8 +52,13 @@ export function PlacePopup({ place, onSave }: PlacePopupProps) {
         setIsSaving(true);
         setError(null);
         try {
-            await onSave({ ...place, Name: name });
-            setIsEditing(false);
+            await onSave({
+                ...place,
+                Name: name,
+                Latitude: latitude,
+                Longitude: longitude,
+            });
+            onStopEdit();
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Saving failed');
         } finally {
@@ -49,7 +67,7 @@ export function PlacePopup({ place, onSave }: PlacePopupProps) {
     };
 
     return (
-        <Popup eventHandlers={{ remove: stopEditing }}>
+        <Popup>
             {isEditing ? (
                 <form onSubmit={handleSubmit}>
                     <input
@@ -57,6 +75,8 @@ export function PlacePopup({ place, onSave }: PlacePopupProps) {
                         disabled={isSaving}
                         onChange={(e) => setDraftName(e.target.value)}
                     />
+                    <p>{latitude}, {longitude}</p>
+                    <p>Drag the dot to move it.</p>
                     {error && <p role="alert">{error}</p>}
                     <button type="submit" disabled={isSaving}>
                         {isSaving ? 'Saving...' : 'Save'}
