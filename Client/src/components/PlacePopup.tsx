@@ -1,4 +1,5 @@
-import { useState, type SubmitEvent, type MouseEvent } from 'react';
+import { useState, useContext, type SubmitEvent, type MouseEvent } from 'react';
+import AuthContext from '../context/AuthContext';
 import { Popup } from 'react-leaflet';
 import type { Place } from '../../types';
 
@@ -22,9 +23,12 @@ export function PlacePopup({
     const [draftName, setDraftName] = useState(place.Name);
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
-
+    
     const latitude = draftPosition?.lat ?? place.Latitude;
     const longitude = draftPosition?.lng ?? place.Longitude;
+
+    const user = useContext(AuthContext)?.user;
+    const isOwner = user?.ID === place.UserID;
 
     const handleEditClick = (e: MouseEvent) => {
         e.stopPropagation();
@@ -93,7 +97,7 @@ export function PlacePopup({
                 <div>
                     <p>{place.Name}</p>
                     <p>{place.Latitude}, {place.Longitude}</p>
-                    <button onClick={handleEditClick}>Edit</button>
+                    {isOwner && <button onClick={handleEditClick}>Edit</button>}
                 </div>
             )}
         </Popup>
