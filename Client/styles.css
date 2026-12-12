@@ -12,14 +12,84 @@ body {
     height: 100dvh;
 }
 
-.place-list {
+.sidebar {
     width: 320px;
-    flex-shrink: 0; 
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #ddd;
+}
+
+.sidebar-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #ddd;
+}
+
+.sidebar-header button,
+.sidebar-header input {
+    font: inherit;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #fff;
+}
+
+.sidebar-header button {
+    cursor: pointer;
+}
+
+.sidebar-header button:hover:not(:disabled) {
+    background: #f3f4f6;
+}
+
+.sidebar-header button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.sidebar-header input:focus {
+    outline: 2px solid #3388ff;
+    outline-offset: -1px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.login-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.login-error {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #b42318;
+}
+
+.user-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.user-name {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.place-list {
+    flex: 1;
+    min-height: 0;
     margin: 0;
     padding: 0;
     list-style: none;
     overflow-y: auto;
-    border-right: 1px solid #ddd;
 }
 
 .place-list li {
@@ -53,9 +123,10 @@ body {
         height: 50dvh;
     }
 
-    .place-list {
+    .sidebar {
         width: 100%;
         flex: 1;
+        min-height: 0;
         border-right: none;
     }
 }

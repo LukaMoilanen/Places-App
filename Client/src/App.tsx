@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import 'leaflet/dist/leaflet.css';
 import '../styles.css';
-import { devLogin, getPlaces, updatePlace } from './api';
+import { getPlaces, updatePlace } from './api';
 import type { Place } from '../types';
 import { PlacesView } from './components/PlacesView';
 
@@ -12,7 +12,6 @@ const App = () => {
         getPlaces()
             .then(setPlaces)
             .catch((err) => console.error(err));
-        devLogin().catch((err) => console.error('Dev login failed:', err)); // TEMPORARY
     }, []);
 
     const handleSave = async (place: Place) => {
