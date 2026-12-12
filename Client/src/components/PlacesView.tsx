@@ -4,6 +4,7 @@ import type { Place } from '../../types';
 import { PlaceMarker } from './PlaceMarker';
 import { MapFocus } from './MapFocus';
 import { PlacesList } from './PlacesList';
+import { LoginForm } from './LoginForm';
 
 type PlacesViewProps = {
     places: Place[];
@@ -16,11 +17,16 @@ export function PlacesView({ places, onSave }: PlacesViewProps) {
 
     return (
         <div className="layout">
-            <PlacesList
-                places={places}
-                selectedId={selectedId}
-                setSelectedId={setSelectedId}
-            />
+            <div className="sidebar">
+                <div className="sidebar-header">
+                    <LoginForm />
+                </div>
+                <PlacesList
+                    places={places}
+                    selectedId={selectedId}
+                    setSelectedId={setSelectedId}
+                />
+            </div>
             <MapContainer className="map" center={[62.59, 29.77]} zoom={13}>
                 <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

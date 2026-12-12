@@ -5,3 +5,16 @@ export type Place = {
     Latitude: number;
     Longitude: number;
 };
+
+export type User = {
+    ID: number;
+    Name: string;
+    Password?: string;
+    Token?: string;
+};
+
+export type LoginResponse = {
+    ID: number;
+    Name: string;
+    Token: string;
+};

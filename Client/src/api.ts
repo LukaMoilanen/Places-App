@@ -1,17 +1,7 @@
-import type { Place } from '../types';
-
-// Login is temporary and will be removed in the future. It is used to get a token for development purposes.
+import type { Place, LoginResponse } from '../types';
 
 const BASE = import.meta.env.VITE_SERVER_URL + '/api';
 
-// TEMPORARY
-type LoginResponse = {
-    ID: number;
-    Name: string;
-    Token: string;
-};
-
-// TEMPORARY
 let token: string | null = null;
 
 const request = async <T>(
@@ -33,8 +23,7 @@ const request = async <T>(
     return res.json();
 };
 
-// TEMPORARY
-export const login = async (name: string, password: string) => {
+export const userLogin = async (name: string, password: string) => {
     const user = await request<LoginResponse>('/login', {
         method: 'POST',
         body: JSON.stringify({ name, password }),
@@ -43,9 +32,6 @@ export const login = async (name: string, password: string) => {
     return user;
 };
 
-// TEMPORARY
-export const devLogin = () => login('radu', 'password');
-
 export const getPlaces = () => request<Place[]>('/places');
 
 export const updatePlace = (place: Place) =>
@@ -53,3 +39,7 @@ export const updatePlace = (place: Place) =>
         method: 'PUT',
         body: JSON.stringify(place),
     });
+
+export const clearToken = () => {
+    token = null;
+};
