@@ -82,7 +82,7 @@ export function LoginForm() {
                 </button>
             </div>
             {error && (
-                <p className="login-error" role="alert">
+                <p role="alert">
                     {error}
                 </p>
             )}
