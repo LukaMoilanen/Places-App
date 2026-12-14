@@ -8,4 +8,4 @@ export const formatCoord = (value: number) =>
     value.toFixed(DISPLAYED_DECIMALS);
 
 export const formatPosition = (lat: number, lng: number) =>
-    ${ formatCoord(lat)}, ${ formatCoord(lng) };
+    `${formatCoord(lat)}, ${formatCoord(lng)}`;
