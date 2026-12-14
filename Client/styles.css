@@ -25,32 +25,56 @@ body {
     border-bottom: 1px solid #ddd;
 }
 
-.sidebar-header button,
-.sidebar-header input {
+.map {
+    flex: 1;
+    height: 100%;
+}
+
+/* Buttons and inputs */
+
+button,
+input {
     font: inherit;
-    padding: 6px 10px;
+    padding: 6px 12px;
     border: 1px solid #ccc;
-    border-radius: 3px;
+    border-radius: 6px;
     background: #fff;
 }
 
-.sidebar-header button {
+button {
     cursor: pointer;
 }
 
-.sidebar-header button:hover:not(:disabled) {
-    background: #f3f4f6;
+button:hover:not(:disabled) {
+    filter: brightness(0.95);
 }
 
-.sidebar-header button:disabled {
+button:disabled,
+input:disabled {
     opacity: 0.5;
     cursor: default;
 }
 
-.sidebar-header input:focus {
+/* The submit button is the main action */
+
+button[type='submit'] {
+    background: #1f2937;
+    border-color: #1f2937;
+    color: #fff;
+}
+
+input:focus {
     outline: 2px solid #3388ff;
     outline-offset: -1px;
 }
+
+[role='alert'] {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #b42318;
+}
+
+/* Login */
 
 .login-form {
     display: flex;
@@ -61,12 +85,6 @@ body {
 .login-actions {
     display: flex;
     gap: 8px;
-}
-
-.login-error {
-    margin: 0;
-    font-size: 0.875rem;
-    color: #b42318;
 }
 
 .user-bar {
@@ -82,6 +100,8 @@ body {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+
+/* Place list */
 
 .place-list {
     flex: 1;
@@ -107,9 +127,47 @@ body {
     font-weight: 600;
 }
 
-.map {
-    flex: 1;
-    height: 100%;
+/* Map popup */
+
+.leaflet-container {
+    font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 8px;
+}
+
+.leaflet-popup-content p {
+    margin: 4px 0;
+}
+
+.leaflet-popup-content p:first-child {
+    font-weight: 600;
+}
+
+.leaflet-popup-content form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 200px;
+}
+
+.leaflet-popup-content form input,
+.leaflet-popup-content form p {
+    flex: 1 1 100%;
+    margin: 0;
+}
+
+/* Map markers */
+.place-marker {
+    background: #3388ff;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.place-marker-selected {
+    background: #e63946;
 }
 
 @media (max-width: 767px) {
@@ -129,15 +187,4 @@ body {
         min-height: 0;
         border-right: none;
     }
-}
-
-.place-marker {
-    background: #3388ff;
-    border: 2px solid white;
-    border-radius: 50%;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
-}
-
-.place-marker-selected {
-    background: #e63946;
 }
