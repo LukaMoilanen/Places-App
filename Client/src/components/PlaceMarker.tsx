@@ -59,10 +59,7 @@ export function PlaceMarker({ place, isSelected, onSelect, onSave }: PlaceMarker
         if (!marker) return;
 
         const { lat, lng } = marker.getLatLng().wrap();
-        setDraftPosition({
-            lat: Number(lat.toFixed(6)),
-            lng: Number(lng.toFixed(6)),
-        });
+        setDraftPosition({ lat, lng });
         // Leaflet closes the popup when a drag starts; show it again so the
         // Save and Cancel buttons are available.
         marker.openPopup();
