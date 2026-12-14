@@ -2,6 +2,7 @@ import { useState, useContext, type SubmitEvent, type MouseEvent } from 'react';
 import AuthContext from '../context/AuthContext';
 import { Popup } from 'react-leaflet';
 import type { Place } from '../../types';
+import { roundCoord, formatPosition } from '../utils/format';
 
 type PlacePopupProps = {
     place: Place;
@@ -23,7 +24,7 @@ export function PlacePopup({
     const [draftName, setDraftName] = useState(place.Name);
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    
+
     const latitude = draftPosition?.lat ?? place.Latitude;
     const longitude = draftPosition?.lng ?? place.Longitude;
 
@@ -59,8 +60,8 @@ export function PlacePopup({
             await onSave({
                 ...place,
                 Name: name,
-                Latitude: latitude,
-                Longitude: longitude,
+                Latitude: roundCoord(latitude),
+                Longitude: roundCoord(longitude),
             });
             onStopEdit();
         } catch (err) {
@@ -79,7 +80,7 @@ export function PlacePopup({
                         disabled={isSaving}
                         onChange={(e) => setDraftName(e.target.value)}
                     />
-                    <p>{latitude}, {longitude}</p>
+                    <p>{formatPosition(latitude, longitude)}</p>
                     <p>Drag the dot to move it.</p>
                     {error && <p role="alert">{error}</p>}
                     <button type="submit" disabled={isSaving}>
@@ -96,7 +97,7 @@ export function PlacePopup({
             ) : (
                 <div>
                     <p>{place.Name}</p>
-                    <p>{place.Latitude}, {place.Longitude}</p>
+                    <p>{formatPosition(place.Latitude, place.Longitude)}</p>
                     {isOwner && <button onClick={handleEditClick}>Edit</button>}
                 </div>
             )}
